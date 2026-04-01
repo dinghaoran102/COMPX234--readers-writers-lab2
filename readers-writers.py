@@ -13,6 +13,8 @@ class ReadersWritersMonitor:
 def start_read(self):
     with self.condition:
         while self.writers > 0:
+            self.condition.wait()
 
-            self readers -= 1
-            print(f"reader stops reading.activve readers = {s}")
+            self.readers += 1
+            print(f"reader stops reading.activve readers = {self.readers}")
+            def end-read(self):
