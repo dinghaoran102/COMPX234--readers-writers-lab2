@@ -66,3 +66,37 @@ def start_read(self):
             time.sleep(random.uniform(1.0,2.0))
 
             self.monitor.end_write()
+
+        def main():
+
+            monitor = ReadersWritersMonitor()
+
+            readers = [
+                Reader(1,monitor),
+                Reader(2,monitor),
+                Reader(3,monitor)
+            ]
+            writers = [
+                Writer(1,monitor)
+                Writer(2,monitor)
+            ]
+
+            print("Starting reader and write threads...")
+            for reader in readers:
+                reader.start()
+                for writer in writers:
+                    writer.start()
+
+                for reader in readers:
+                    reader.join()
+
+                for writer in writers:
+                    writer.join()
+
+
+                print("\nAll threads have completed excution.")
+                print("Readers-Writers simulation fiinished sucessfully")
+
+            if_name_ == "_main_":
+            random.seed(42)
+            main()
