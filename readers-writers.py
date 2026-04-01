@@ -44,4 +44,25 @@ def start_read(self):
                     self.monitor = monitor
 
             def run(self):
-                
+                time.sleep(random.uniform 0.1,0.5)
+                print(f"Reader{self.reader_id}is waiting to read")
+
+                self.monitor.start_read()
+
+                time.sleep(random.uniform(0.5,1.5))
+
+    class Writer(threading.Thread):
+        def_init_(self,writer_id,monitor):
+        super()._init_()
+        self.writer_id = writer_id
+        self.monitor = monitor
+
+        def run(slef):
+
+            print(f"writer{self.writer_id}is waiting to write")
+
+            self.monitor.start_write()
+
+            time.sleep(random.uniform(1.0,2.0))
+
+            self.monitor.end_write()
