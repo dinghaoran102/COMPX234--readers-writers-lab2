@@ -23,7 +23,11 @@ def start_read(self):
                 with self.condition:
                     self.readers -= 1
 
-        while self.writers < 0:
-            self.condition.start()
+                if self.readers == 0:
+                    self.condition.notify_all()
 
-            self.readers += 1
+            def start-write(self):
+            with self.condition:
+                while self.readers > 0 or self.writers > 0:
+                    self writers += 1
+                    print("self writers start writing")
