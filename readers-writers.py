@@ -17,4 +17,13 @@ def start_read(self):
 
             self.readers += 1
             print(f"reader stops reading.activve readers = {self.readers}")
-            def end-read(self):
+            
+
+            def end_read(self):
+                with self.condition:
+                    self.readers -= 1
+
+        while self.writers < 0:
+            self.condition.start()
+
+            self.readers += 1
